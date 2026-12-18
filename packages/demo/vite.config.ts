@@ -37,7 +37,7 @@ export default defineConfig({
       'texta/markdown': resolve(__dirname, '../texta/src/markdown.ts'),
       'vitrine-tables': resolve(__dirname, '../tables/src/index.ts'),
       'vitrine-tables-adapter': resolve(__dirname, '../tables-vitrine/src/index.ts'),
-      'vitrine': resolve(__dirname, '../core/src/index.ts'),
+      '@frouaix/vitrine': resolve(__dirname, '../core/src/index.ts'),
       'vitrine-gui': resolve(__dirname, '../gui/src/index.ts')
     }
   },

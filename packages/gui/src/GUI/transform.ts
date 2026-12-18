@@ -2,8 +2,8 @@
 
 // Transform GUI DSL to Core DSL — main orchestrator
 
-import type { Block } from 'vitrine';
-import { group } from 'vitrine';
+import type { Block } from '@frouaix/vitrine';
+import { group } from '@frouaix/vitrine';
 import type {
   Rs,
   GUIControl,

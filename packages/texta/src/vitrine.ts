@@ -7,14 +7,14 @@ import {
   registerBlockType,
   measureText,
   SF_TEXT_ADVANCE_APPROX_DEFAULT
-} from 'vitrine';
+} from '@frouaix/vitrine';
 import type {
   BaseBlockProps,
   Block,
   Rc,
   CustomBlockHandlers,
   TextMeasure
-} from 'vitrine';
+} from '@frouaix/vitrine';
 
 export const stBlockTypeTexta = 'texta';
 

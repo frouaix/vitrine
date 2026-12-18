@@ -1,7 +1,7 @@
 // Copyright (c) 2026 François Rouaix
 
-import type { Block } from 'vitrine';
-import { circle, group } from 'vitrine';
+import type { Block } from '@frouaix/vitrine';
+import { circle, group } from '@frouaix/vitrine';
 import type { GUIControlOfType, TransformContext } from '../types.ts';
 import { GUIControlType } from '../types.ts';
 import { CAROUSEL_DEFAULTS } from './defaultsCarousel.ts';

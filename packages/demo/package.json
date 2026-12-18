@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "texta": "workspace:*",
-    "vitrine": "workspace:*",
+    "@frouaix/vitrine": "workspace:*",
     "vitrine-gui": "workspace:*"
   },
   "devDependencies": {

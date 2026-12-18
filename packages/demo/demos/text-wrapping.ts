@@ -1,7 +1,7 @@
 // Copyright (c) 2026 François Rouaix
 
 // Text Wrapping Demo — showcases word-wrap, alignment, clipping, and line height
-import { group, rectangle, text } from 'vitrine';
+import { group, rectangle, text } from '@frouaix/vitrine';
 
 const LOREM = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.';
 const SHORT = 'Hello, this is a short sentence that should wrap to multiple lines.';

@@ -9,7 +9,7 @@ This document describes the higher-level GUI DSL that ships in the `vitrine-gui`
 The GUI layer sits on top of Vitrine's core blocks. You describe a control tree using GUI factory functions, then call `transformGUIControl()` to convert it into a core `Block` tree that the `ImmediateRenderer` can draw.
 
 ```typescript
-import { ImmediateRenderer } from 'vitrine';
+import { ImmediateRenderer } from '@frouaix/vitrine';
 import {
   vstack, button, slider, checkbox, label,
   transformGUIControl, getTheme
@@ -588,7 +588,7 @@ const lbl = label({ stText: 'Done', y: height + 4 });
 The typical rendering loop for a GUI-heavy application:
 
 ```typescript
-import { ImmediateRenderer } from 'vitrine';
+import { ImmediateRenderer } from '@frouaix/vitrine';
 import {
   vstack, button, checkbox, slider, label,
   transformGUIControl, getTheme

@@ -16,7 +16,7 @@
     "dist"
   ],
   "dependencies": {
-    "vitrine": "workspace:*",
+    "@frouaix/vitrine": "workspace:*",
     "vitrine-tables": "workspace:*"
   },
   "scripts": {

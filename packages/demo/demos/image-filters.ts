@@ -4,8 +4,8 @@
 import {
   group, rectangle, text, circle, ellipse, image,
   linearGradient, stop
-} from 'vitrine';
-import type { Block } from 'vitrine';
+} from '@frouaix/vitrine';
+import type { Block } from '@frouaix/vitrine';
 
 /** Create a programmatic sprite sheet image (4×2 grid of colored tiles). */
 function createSpriteSheet(): HTMLImageElement {

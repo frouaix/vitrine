@@ -1,7 +1,7 @@
 // Copyright (c) 2026 François Rouaix
 
 // Links Demo — showcases the link() block with text, images, and shapes
-import { group, rectangle, text, circle, ellipse, link, image } from 'vitrine';
+import { group, rectangle, text, circle, ellipse, link, image } from '@frouaix/vitrine';
 
 // Create a small placeholder image for the demo
 function createPlaceholderImage(label: string, colBg: string, colText: string): HTMLImageElement {

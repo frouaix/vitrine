@@ -4,7 +4,7 @@
 import {
   group, rectangle, text, circle, ellipse, arc, path,
   linearGradient, radialGradient, conicGradient, stop
-} from 'vitrine';
+} from '@frouaix/vitrine';
 
 export const demo = {
   id: 'gradients',

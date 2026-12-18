@@ -2,8 +2,8 @@
 
 // Calendar view controls
 
-import type { Block } from 'vitrine';
-import { rectangle, circle, text, group } from 'vitrine';
+import type { Block } from '@frouaix/vitrine';
+import { rectangle, circle, text, group } from '@frouaix/vitrine';
 import type {
   CalendarEvent,
   CalendarDayViewProps,

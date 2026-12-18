@@ -1,8 +1,8 @@
 // Copyright (c) 2026 François Rouaix
 
 // GUI Gallery Demo - Carousel with images and content
-import { rectangle, circle, line, text, group } from 'vitrine';
-import type { Block } from 'vitrine';
+import { rectangle, circle, line, text, group } from '@frouaix/vitrine';
+import type { Block } from '@frouaix/vitrine';
 import {
   vstack,
   hstack,

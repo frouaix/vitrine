@@ -1,7 +1,7 @@
 // Copyright (c) 2026 François Rouaix
 
 // Pie Chart Demo
-import { group, rectangle, text, arc, circle } from 'vitrine';
+import { group, rectangle, text, arc, circle } from '@frouaix/vitrine';
 
 export const demo = {
   id: 'pie-chart',

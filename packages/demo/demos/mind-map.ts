@@ -1,7 +1,7 @@
 // Copyright (c) 2026 François Rouaix
 
 // Mind Map Demo
-import { group, rectangle, text, circle, line, ellipse } from 'vitrine';
+import { group, rectangle, text, circle, line, ellipse } from '@frouaix/vitrine';
 
 export const demo = {
   id: 'mind-map',

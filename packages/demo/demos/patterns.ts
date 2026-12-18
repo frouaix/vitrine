@@ -1,7 +1,7 @@
 // Copyright (c) 2026 François Rouaix
 
 // Geometric Patterns Demo
-import { group, rectangle, text, circle, path } from 'vitrine';
+import { group, rectangle, text, circle, path } from '@frouaix/vitrine';
 
 export const demo = {
   id: 'patterns',

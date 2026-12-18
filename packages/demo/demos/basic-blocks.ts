@@ -10,7 +10,7 @@ import {
   path,
   rectangle,
   text
-} from 'vitrine';
+} from '@frouaix/vitrine';
 
 interface BasicBlocksState {
   time: number;

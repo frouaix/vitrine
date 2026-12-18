@@ -1,5 +1,5 @@
 {
-  "name": "vitrine",
+  "name": "@frouaix/vitrine",
   "version": "0.1.0",
   "description": "TypeScript library for canvas rendering — core block tree and rendering engine",
   "type": "module",
@@ -13,13 +13,19 @@
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE.md"
   ],
-  "dependencies": {},
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && node ./scripts/rewrite-declaration-imports.mjs",
+    "prepack": "pnpm build",
+    "test:packed": "node ./scripts/test-packed-package.mjs",
     "lint": "tsc --noEmit",
     "clean": "rm -rf dist"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "repository": {
     "type": "git",
@@ -39,6 +45,7 @@
   "license": "MIT",
   "devDependencies": {
     "@types/node": "^22.10.5",
+    "playwright": "^1.66.1",
     "typescript": "^5.7.3"
   }
 }

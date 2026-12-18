@@ -17,18 +17,21 @@ importers:
       '@types/node':
         specifier: ^22.10.5
         version: 22.19.11
+      playwright:
+        specifier: ^1.66.1
+        version: 1.66.1
       typescript:
         specifier: ^5.7.3
         version: 5.9.3
 
   packages/demo:
     dependencies:
+      '@frouaix/vitrine':
+        specifier: workspace:*
+        version: link:../core
       texta:
         specifier: workspace:*
         version: link:../texta
-      vitrine:
-        specifier: workspace:*
-        version: link:../core
       vitrine-gui:
         specifier: workspace:*
         version: link:../gui
@@ -45,15 +48,15 @@ importers:
 
   packages/gui:
     devDependencies:
+      '@frouaix/vitrine':
+        specifier: workspace:*
+        version: link:../core
       '@types/node':
         specifier: ^22.10.5
         version: 22.19.11
       typescript:
         specifier: ^5.7.3
         version: 5.9.3
-      vitrine:
-        specifier: workspace:*
-        version: link:../core
 
   packages/tables:
     devDependencies:
@@ -66,7 +69,7 @@ importers:
 
   packages/tables-vitrine:
     dependencies:
-      vitrine:
+      '@frouaix/vitrine':
         specifier: workspace:*
         version: link:../core
       vitrine-tables:
@@ -79,7 +82,7 @@ importers:
 
   packages/texta:
     dependencies:
-      vitrine:
+      '@frouaix/vitrine':
         specifier: workspace:*
         version: link:../core
     devDependencies:
@@ -672,6 +675,16 @@ packages:
   pkg-dir@4.2.0:
     resolution: {integrity: sha512-HRDzbaKjC+AOWVXxAU/x54COGeIv9eb+6CkDSQoNTt4XyWoIJvuPsXizxu/Fr23EiekbtZwmh1IcIG/l/a10GQ==}
     engines: {node: '>=8'}
+
+  playwright-core@1.66.1:
+    resolution: {integrity: sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==}
+    engines: {node: '>=20'}
+    hasBin: true
+
+  playwright@1.66.1:
+    resolution: {integrity: sha512-dc9JMi1mUPTn0lNKkxLZQBFbFV3pU2xJjjCKx6mNi20ipII36WjWGsf+Yh/J7HrL5dxl4QtR3G892K/FLabMPw==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   postcss@8.5.6:
     resolution: {integrity: sha512-3Ybi1tAuwAP9s0r1UQ2J4n5Y0G05bJkpUIO0/bI9MhwmD70S5aTWbXGBwxHrelT+XM1k6dM0pk+SwNkpTRN7Pg==}
@@ -1284,6 +1297,12 @@ snapshots:
   pkg-dir@4.2.0:
     dependencies:
       find-up: 4.1.0
+
+  playwright-core@1.66.1: {}
+
+  playwright@1.66.1:
+    dependencies:
+      playwright-core: 1.66.1
 
   postcss@8.5.6:
     dependencies:

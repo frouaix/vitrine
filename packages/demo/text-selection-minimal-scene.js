@@ -1,4 +1,4 @@
-import { group, rectangle, text } from 'vitrine';
+import { group, rectangle, text } from '@frouaix/vitrine';
 
 export const MINIMAL_TEST_TEXT = 'Click and drag to select';
 export const MINIMAL_TEXT_BLOCK_ID = 'testText';

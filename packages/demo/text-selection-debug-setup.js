@@ -1,4 +1,4 @@
-import { getTextLayoutCacheStats } from 'vitrine';
+import { getTextLayoutCacheStats } from '@frouaix/vitrine';
 import { VitrineComponent } from 'vitrine-gui';
 import { buildDebugScene, DEBUG_TEXT_BLOCK_IDS } from './text-selection-debug-scene.js';
 

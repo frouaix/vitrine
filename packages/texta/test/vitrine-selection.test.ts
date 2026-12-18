@@ -7,8 +7,8 @@ import {
   registerBlockType,
   text,
   unregisterBlockType
-} from "vitrine";
-import type { CustomBlockHandlers, Rc, RenderContext, TextMeasure } from "vitrine";
+} from "@frouaix/vitrine";
+import type { CustomBlockHandlers, Rc, RenderContext, TextMeasure } from "@frouaix/vitrine";
 import { createCharacterBoundsProviderFromBlockTree } from "../../gui/src/index.ts";
 import { createCharacterBoundsAdapter } from "../../gui/src/selection/character-bounds-adapter.ts";
 import { detectRgStorageMode, getRgCodePointBoundaryUtf16, getRgGraphemeBoundaryUtf16 } from "../src/index.ts";

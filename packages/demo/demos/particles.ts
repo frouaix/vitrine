@@ -1,7 +1,7 @@
 // Copyright (c) 2026 François Rouaix
 
 // Particle System Demo
-import { group, rectangle, text, circle } from 'vitrine';
+import { group, rectangle, text, circle } from '@frouaix/vitrine';
 
 export const demo = {
   id: 'particles',
