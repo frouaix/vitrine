@@ -1,7 +1,7 @@
 // Copyright (c) 2026 François Rouaix
 
 // Kanban Board Demo
-import { group, rectangle, text } from 'vitrine';
+import { group, rectangle, text } from '@frouaix/vitrine';
 
 export const demo = {
   id: 'kanban',

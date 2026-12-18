@@ -109,7 +109,7 @@ Blocks form a tree structure:
 ## Usage Example
 
 ```typescript
-import { ImmediateRenderer, group, rectangle, circle, text } from 'vitrine';
+import { ImmediateRenderer, group, rectangle, circle, text } from '@frouaix/vitrine';
 
 const renderer = new ImmediateRenderer({ canvas });
 

@@ -9,7 +9,7 @@ This document describes the core block-based DSL used to describe visual hierarc
 Vitrine uses an **immediate-mode rendering** model. Every frame, your code calls factory functions to build a tree of lightweight *block descriptors*. The renderer then walks that tree, applies hierarchical transforms, and draws to a Canvas 2D context. There is no retained scene graph: what you describe each frame is exactly what is drawn.
 
 ```typescript
-import { ImmediateRenderer, group, rectangle, circle, text } from 'vitrine';
+import { ImmediateRenderer, group, rectangle, circle, text } from '@frouaix/vitrine';
 
 const renderer = new ImmediateRenderer({ canvas, width: 800, height: 600 });
 
@@ -290,7 +290,7 @@ texta(props: TextaProps, children?: Block[]): Block
 | `lineHeight` | `number` | | Default line-height fallback |
 
 ```typescript
-import { texta } from 'vitrine';
+import { texta } from '@frouaix/vitrine';
 import { applyStyle } from 'texta/browser';
 
 let value = {
@@ -863,10 +863,10 @@ compact.mount(document.getElementById('container')!);
 
 All `fill` and `stroke` props accept a `FillStyle` value, which can be a plain CSS colour string **or** one of the descriptors below.
 
-Factory functions are exported from `'vitrine'`:
+Factory functions are exported from `'@frouaix/vitrine'`:
 
 ```typescript
-import { linearGradient, radialGradient, conicGradient, pattern, stop } from 'vitrine';
+import { linearGradient, radialGradient, conicGradient, pattern, stop } from '@frouaix/vitrine';
 ```
 
 ### 10.1 Linear gradient

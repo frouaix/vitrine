@@ -1,7 +1,7 @@
 // Copyright (c) 2026 François Rouaix
 
-import type { Block, VitrinePointerEvent } from 'vitrine';
-import { circle, text, group } from 'vitrine';
+import type { Block, VitrinePointerEvent } from '@frouaix/vitrine';
+import { circle, text, group } from '@frouaix/vitrine';
 import type { GUIControlOfType, TransformContext } from '../types.ts';
 import { GUIControlType } from '../types.ts';
 import { RADIOBUTTON_DEFAULTS } from './defaultsRadioButton.ts';

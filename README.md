@@ -18,22 +18,22 @@ Explore 12+ interactive examples including data visualization, productivity apps
 ✅ **High Performance** — Frustum culling, optimized for 10k+ blocks at 60 FPS  
 ✅ **Hierarchical Transforms** — Nested coordinate spaces with full 2D affine matrices  
 ✅ **Full TypeScript** — Type-safe API with complete type definitions  
-✅ **Zero Dependencies** — No runtime dependencies; only TypeScript, Vite, and gh-pages as dev tooling
+✅ **Zero Core Runtime Dependencies** — The core package has no runtime dependencies
 
 ## Packages
 
-Vitrine is organized as a pnpm workspace monorepo with several publishable packages, plus a private demo package:
+Vitrine is organized as a pnpm workspace monorepo. The core package is being prepared for npm; the other packages remain workspace-only and have separate release decisions.
 
 | Package | Directory | npm name | Description |
 |---------|-----------|----------|-------------|
-| Core | `packages/core` | `vitrine` | Block tree, rendering, events, hit-testing, frustum culling — zero GUI dependencies |
-| GUI | `packages/gui` | `vitrine-gui` | High-level GUI controls, theming, layout, and `VitrineComponent` |
-| Tables | `packages/tables` | `vitrine-tables` | Table layout model and extension contracts |
-| Tables Adapter | `packages/tables-vitrine` | `vitrine-tables-adapter` | Vitrine adapter for table rendering |
-| Texta | `packages/texta` | `texta` | Attributed text engine for semantic and render transformations |
+| Core | `packages/core` | `@frouaix/vitrine` | Block tree, rendering, events, hit-testing, frustum culling — zero GUI dependencies |
+| GUI | `packages/gui` | `vitrine-gui` | Workspace package: high-level GUI controls, theming, layout, and `VitrineComponent` |
+| Tables | `packages/tables` | `vitrine-tables` | Workspace package: table layout model and extension contracts |
+| Tables Adapter | `packages/tables-vitrine` | `vitrine-tables-adapter` | Workspace package: Vitrine adapter for table rendering |
+| Texta | `packages/texta` | `texta` | Workspace package: attributed text engine for semantic and render transformations |
 | Demo | `packages/demo` | *(private)* | Gallery of interactive demos; not published to npm |
 
-**Typical usage**: Use `vitrine` for core rendering. Add `vitrine-gui` for interactive controls (buttons, sliders, calendars, …). The table and texta packages are specialized extensions for complex layouts and rich text.
+**Typical usage**: Install `@frouaix/vitrine` for core rendering. GUI, tables, and texta examples currently run from this repository's workspace; they are not part of the core package release.
 
 ## Architecture
 
@@ -49,48 +49,42 @@ Portal blocks allow overlay content (tooltips, dropdown menus) to render above t
 
 ### Core package
 
-```bash
-npm install vitrine
-# or
-pnpm add vitrine
-```
-
-### GUI controls (optional)
+The `@frouaix/vitrine` package is being prepared and is not published yet.
+The unscoped npm package `vitrine` is unrelated. After an authorized release,
+install the scoped package:
 
 ```bash
-npm install vitrine vitrine-gui
+npm install @frouaix/vitrine
 # or
-pnpm add vitrine vitrine-gui
+pnpm add @frouaix/vitrine
 ```
+
+The GUI package remains workspace-only and is not included in the core release.
 
 ```typescript
 // Core rendering — shapes, transforms, events
-import { ImmediateRenderer, rectangle, circle, group } from 'vitrine';
-
-// GUI controls — buttons, sliders, calendars, themes
-import { button, slider, transformGUIControl, getTheme } from 'vitrine-gui';
+import { ImmediateRenderer, rectangle, circle, group } from '@frouaix/vitrine';
 ```
 
 ### Local development (co-evolution workflow)
 
-When developing Vitrine alongside a consuming application, use `pnpm link` so that changes to Vitrine are immediately reflected without re-publishing:
+When developing the core package alongside a consuming application, link the package directory:
 
 ```bash
-# In the Vitrine repository — build and register the package globally
-pnpm build
-pnpm link --global
+# In the Vitrine repository
+pnpm --filter @frouaix/vitrine build
 
-# In the consuming application — link to the local Vitrine build
-pnpm link --global vitrine
+# In the consuming application
+pnpm link ../vitrine/packages/core
 ```
 
-After changing Vitrine source code, run `pnpm build` in the Vitrine repository to update `dist/` and the changes will be visible immediately in the consuming app.
+After changing core source code, rebuild it so the linked package's `dist/` is current.
 
 Alternatively, reference the local package directly by path:
 
 ```bash
-# In the consuming application
-pnpm add file:../vitrine
+# In the consuming application, when a link is not needed
+pnpm add file:../vitrine/packages/core
 ```
 
 ---
@@ -98,12 +92,12 @@ pnpm add file:../vitrine
 ## Quick Start
 
 ```typescript
-import { ImmediateRenderer, rectangle, circle, text, group } from 'vitrine';
+import { ImmediateRenderer, rectangle, circle, text, group } from '@frouaix/vitrine';
 
 const renderer = new ImmediateRenderer({ 
-  canvas: document.getElementById('canvas'),
-  width: 800, 
-  height: 600 
+  canvas: document.querySelector<HTMLCanvasElement>('#canvas')!,
+  dx: 800,
+  dy: 600
 });
 
 function render() {

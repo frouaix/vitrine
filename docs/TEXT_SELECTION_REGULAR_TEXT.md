@@ -27,7 +27,7 @@ const component = VitrineComponent.block(buildScene, {
 Selection hit-testing and overlays are keyed by block `id`.
 
 ```ts
-import { group, text } from 'vitrine';
+import { group, text } from '@frouaix/vitrine';
 
 function buildScene() {
   return group({}, [

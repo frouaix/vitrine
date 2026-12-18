@@ -28,7 +28,9 @@ pnpm deploy
 pnpm clean
 ```
 
-**Note**: This project has no test suite configured. Focus on ensuring examples run correctly via `pnpm dev`.
+Core has no unit-test suite; `pnpm --filter @frouaix/vitrine test:packed`
+validates its packed artifact in an isolated browser consumer. Texta and tables
+also have package tests.
 
 Use `pnpm build` and `pnpm lint` to validate changes. (`lint` runs `pnpm -r build && pnpm -r lint` because cross-package type resolution requires `packages/core/dist/` to exist first.)
 
@@ -36,15 +38,18 @@ Use `pnpm build` and `pnpm lint` to validate changes. (`lint` runs `pnpm -r buil
 
 ### Monorepo Structure
 
-The repository is a pnpm workspace monorepo with three packages:
+The repository is a pnpm workspace monorepo with six packages:
 
 | Package | Directory | npm name | Description |
 |---------|-----------|----------|-------------|
-| Core | `packages/core/` | `vitrine` | Block tree, rendering, events, hit-testing, performance |
-| GUI | `packages/gui/` | `vitrine-gui` | GUI controls, theming, layout, `VitrineComponent` |
-| Demo | `packages/demo/` | *(private)* | Demo website, consumes both packages |
+| Core | `packages/core/` | `@frouaix/vitrine` | Block tree, rendering, events, hit-testing, performance |
+| GUI | `packages/gui/` | `vitrine-gui` | Workspace-only GUI controls, theming, and layout |
+| Texta | `packages/texta/` | `texta` | Attributed text engine |
+| Tables | `packages/tables/` | `vitrine-tables` | Table layout model |
+| Tables adapter | `packages/tables-vitrine/` | `vitrine-tables-adapter` | Core integration for tables |
+| Demo | `packages/demo/` | *(private)* | Demo website |
 
-Build order is topologically correct: `vitrine` → `vitrine-gui` → demo.
+Build order follows the workspace dependency graph.
 
 ### Core Rendering Model
 
@@ -55,7 +60,7 @@ Build order is topologically correct: `vitrine` → `vitrine-gui` → demo.
 
 ### Key Source Files
 
-**`packages/core/src/`** — published as `vitrine`:
+**`packages/core/src/`** — packaged as `@frouaix/vitrine`:
 - **`core/types.ts`**: Type definitions for all block types and props
 - **`core/blocks.ts`**: Factory functions for creating blocks (rectangle, circle, group, etc.)
 - **`core/renderer-immediate.ts`**: Main `ImmediateRenderer` class with render loop
@@ -65,7 +70,7 @@ Build order is topologically correct: `vitrine` → `vitrine-gui` → demo.
 - **`transform.ts`**: 2D matrix transform utilities
 - **`hit-test.ts`**: Transform-aware hit detection for events
 
-**`packages/gui/src/`** — published as `vitrine-gui`:
+**`packages/gui/src/`** — workspace-only `vitrine-gui`:
 - **`GUI/`**: Higher-level UI components (controls, themes, layout)
 
 ### Block Factory Pattern
@@ -108,7 +113,7 @@ Events flow through the transform hierarchy:
 - Uses strict TypeScript (`strict: true`)
 - **Always use semicolons** (`;`)
 - **Use explicit `.ts` extensions** for all relative TypeScript imports/exports (`./foo.ts`, `../bar.ts`)
-- **Keep package imports extensionless** (`vitrine`, `react`)
+- **Keep package imports extensionless** (`@frouaix/vitrine`, `react`)
 - **Use explicit return types** for functions
 - **Prefer destructuring** over direct property access
 - **Hungarian notation** for geometric variables (see `hungarian-notation.md`)
@@ -124,7 +129,7 @@ Events flow through the transform hierarchy:
 - Core support modules (events, transforms, hit-test, performance) in `packages/core/src/`
 - Higher-level GUI components in `packages/gui/src/GUI/`
 - Demo HTML files and TypeScript demos in `packages/demo/`
-- In `packages/demo`, Vite aliases resolve `'vitrine'` → `packages/core/src/index.ts` and `'vitrine-gui'` → `packages/gui/src/index.ts` for hot-reload during development
+- In `packages/demo`, Vite aliases resolve `'@frouaix/vitrine'` → `packages/core/src/index.ts` and `'vitrine-gui'` → `packages/gui/src/index.ts` for hot-reload during development
 
 ### TypeScript Patterns
 
@@ -142,7 +147,7 @@ Events flow through the transform hierarchy:
 ### Examples Pattern
 
 Demo files follow this structure:
-1. Import core blocks from `'vitrine'`; import GUI controls from `'vitrine-gui'`
+1. Import core blocks from `'@frouaix/vitrine'`; import GUI controls from `'vitrine-gui'` in workspace examples
 2. Create `ImmediateRenderer` instance
 3. Define a `render()` function that builds a block tree and calls `renderer.render(scene)`
 4. Call `requestAnimationFrame(render)` for animation loop
@@ -161,7 +166,7 @@ Demo files follow this structure:
 ### Adding a new example / demo
 
 1. Create `.html` file in `packages/demo/` directory
-2. Import from `'vitrine'` or `'vitrine-gui'` (Vite aliases handle resolution to source)
+2. Import from `'@frouaix/vitrine'` or `'vitrine-gui'` (Vite aliases handle resolution to workspace source)
 3. Add entry to `packages/demo/gallery.ts` if it should appear in the demo gallery
 4. To add to Vite build, update `packages/demo/vite.config.ts` rollupOptions.input
 

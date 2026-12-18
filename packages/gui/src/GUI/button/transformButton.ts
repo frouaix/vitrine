@@ -1,7 +1,7 @@
 // Copyright (c) 2026 François Rouaix
 
-import type { Block, VitrinePointerEvent } from 'vitrine';
-import { rectangle, text, group } from 'vitrine';
+import type { Block, VitrinePointerEvent } from '@frouaix/vitrine';
+import { rectangle, text, group } from '@frouaix/vitrine';
 import type { GUIControl, GUIControlOfType, TransformContext } from '../types.ts';
 import { GUIControlType } from '../types.ts';
 import { BUTTON_DEFAULTS } from './defaultsButton.ts';

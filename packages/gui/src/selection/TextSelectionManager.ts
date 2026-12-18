@@ -3,9 +3,9 @@
 // Text selection manager for VitrineComponent
 // Tracks selections across text/texta blocks and manages selection state.
 
-import type { Selection, Block } from 'vitrine';
-import { rectangle, portal, group } from 'vitrine';
-import type { Rc } from 'vitrine';
+import type { Selection, Block } from '@frouaix/vitrine';
+import { rectangle, portal, group } from '@frouaix/vitrine';
+import type { Rc } from '@frouaix/vitrine';
 
 /** Configuration for selection rendering. */
 export interface SelectionRenderConfig {

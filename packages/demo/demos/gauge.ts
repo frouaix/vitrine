@@ -1,7 +1,7 @@
 // Copyright (c) 2026 François Rouaix
 
 // Gauge/Speedometer Demo
-import { group, rectangle, text, arc, circle, line } from 'vitrine';
+import { group, rectangle, text, arc, circle, line } from '@frouaix/vitrine';
 
 export const demo = {
   id: 'gauge',

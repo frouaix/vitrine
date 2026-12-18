@@ -29,3 +29,9 @@ jobs:
 
       - name: Build examples bundle
         run: pnpm build:examples
+
+      - name: Install Chromium for packed consumer check
+        run: pnpm --filter @frouaix/vitrine exec playwright install --with-deps chromium
+
+      - name: Verify packed core in an external consumer
+        run: pnpm --filter @frouaix/vitrine test:packed

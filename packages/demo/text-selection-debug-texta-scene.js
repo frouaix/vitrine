@@ -1,4 +1,4 @@
-import { group, rectangle, text } from 'vitrine';
+import { group, rectangle, text } from '@frouaix/vitrine';
 import {
   applyStyle,
   detectRgStorageMode,

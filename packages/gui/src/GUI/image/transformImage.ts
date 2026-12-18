@@ -1,7 +1,7 @@
 // Copyright (c) 2026 François Rouaix
 
-import type { Block } from 'vitrine';
-import { image, group } from 'vitrine';
+import type { Block } from '@frouaix/vitrine';
+import { image, group } from '@frouaix/vitrine';
 import type { GUIControlOfType, TransformContext } from '../types.ts';
 import { GUIControlType } from '../types.ts';
 import { IMAGE_DEFAULTS } from './defaultsImage.ts';

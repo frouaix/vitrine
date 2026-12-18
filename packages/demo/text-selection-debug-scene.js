@@ -1,4 +1,4 @@
-import { group, rectangle, text } from 'vitrine';
+import { group, rectangle, text } from '@frouaix/vitrine';
 
 export const DEBUG_TEXT_BLOCK_IDS = [
   'text1',

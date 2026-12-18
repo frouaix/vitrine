@@ -3,11 +3,11 @@
 // VitrineComponent — wraps a single Vitrine control in its own canvas,
 // enabling componentized embedding in any HTML/React/Vue application.
 
-import type { Block } from 'vitrine';
+import type { Block } from '@frouaix/vitrine';
 import type { GUIControl, TransformContext, ThemeDefinition } from './GUI/types.ts';
-import { ImmediateRenderer, group, Canvas2DContext, clearTextLayoutCaches } from 'vitrine';
-import type { RendererConfig, RenderContext } from 'vitrine';
-import type { PerformanceStatsSnapshot } from 'vitrine';
+import { ImmediateRenderer, group, Canvas2DContext, clearTextLayoutCaches } from '@frouaix/vitrine';
+import type { RendererConfig, RenderContext } from '@frouaix/vitrine';
+import type { PerformanceStatsSnapshot } from '@frouaix/vitrine';
 import { transformGUIControl, rsControl } from './GUI/transform.ts';
 import { lightTheme } from './GUI/themes.ts';
 import { TextSelectionManager } from './selection/TextSelectionManager.ts';

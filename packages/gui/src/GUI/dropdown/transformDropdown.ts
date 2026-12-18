@@ -1,7 +1,7 @@
 // Copyright (c) 2026 François Rouaix
 
-import type { Block, VitrinePointerEvent } from 'vitrine';
-import { rectangle, text, group, portal } from 'vitrine';
+import type { Block, VitrinePointerEvent } from '@frouaix/vitrine';
+import { rectangle, text, group, portal } from '@frouaix/vitrine';
 import type { GUIControlOfType, TransformContext } from '../types.ts';
 import { GUIControlType } from '../types.ts';
 import { DROPDOWN_DEFAULTS } from './defaultsDropdown.ts';

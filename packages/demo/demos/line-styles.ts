@@ -1,8 +1,8 @@
 // Copyright (c) 2026 François Rouaix
 
 // Line Styles & Blend Modes Demo — showcases Phase 1 Canvas features
-import { group, rectangle, text, circle, line, arc, path, layer, ellipse } from 'vitrine';
-import type { BlendMode } from 'vitrine';
+import { group, rectangle, text, circle, line, arc, path, layer, ellipse } from '@frouaix/vitrine';
+import type { BlendMode } from '@frouaix/vitrine';
 
 export const demo = {
   id: 'line-styles',

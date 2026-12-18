@@ -1,7 +1,7 @@
 // Copyright (c) 2026 François Rouaix
 
 // Demo Gallery Framework
-import { ImmediateRenderer, type Block } from 'vitrine';
+import { ImmediateRenderer, type Block } from '@frouaix/vitrine';
 
 interface DemoDefinition<S = unknown> {
   id: string;

@@ -2,8 +2,8 @@
 
 // GUI Color Picker transform
 
-import { circle, group, rectangle, text } from 'vitrine';
-import type { Block, VitrinePointerEvent } from 'vitrine';
+import { circle, group, rectangle, text } from '@frouaix/vitrine';
+import type { Block, VitrinePointerEvent } from '@frouaix/vitrine';
 import type {
   ControlStyle,
   GUIControlOfType,

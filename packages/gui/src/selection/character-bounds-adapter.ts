@@ -8,7 +8,7 @@ import {
   getBlockTypeHandlers,
   getBlockTransform,
   transformRc
-} from 'vitrine';
+} from '@frouaix/vitrine';
 import type {
   Block,
   CustomBlockDescriptor,
@@ -16,7 +16,7 @@ import type {
   Rc,
   RenderContext,
   TextProps
-} from 'vitrine';
+} from '@frouaix/vitrine';
 import type { CharacterBoundsProvider } from './TextSelectionManager.ts';
 
 export interface CharacterBoundsAdapterOptions {

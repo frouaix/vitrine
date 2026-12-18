@@ -1,5 +1,5 @@
-import { group, rectangle } from "vitrine";
-import type { Block, GroupProps } from "vitrine";
+import { group, rectangle } from "@frouaix/vitrine";
+import type { Block, GroupProps } from "@frouaix/vitrine";
 import type {
   TableCellLayout,
   TableCellMeasurer,

@@ -1,7 +1,7 @@
 // Copyright (c) 2026 François Rouaix
 
 // Bar Chart Demo
-import { group, rectangle, text, line } from 'vitrine';
+import { group, rectangle, text, line } from '@frouaix/vitrine';
 
 export const demo = {
   id: 'bar-chart',

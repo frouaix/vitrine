@@ -1,6 +1,6 @@
 // Copyright (c) 2026 François Rouaix
 
-import type { VitrinePointerEvent } from 'vitrine';
+import type { VitrinePointerEvent } from '@frouaix/vitrine';
 import type { GUIBaseProps } from '../types.ts';
 
 export interface DropdownProps extends GUIBaseProps {
